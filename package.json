@@ -1,0 +1,22 @@
+{
+    "name": "playground-agent",
+    "version": "1.0.0",
+    "description": "Frida agent written in TypeScript",
+    "private": true,
+    "main": "agent/index.ts",
+    "type": "module",
+    "scripts": {
+        "build": "frida-compile agent/index.ts -o _agent.js -c",
+        "buildpc": "frida-compile agent/index.ts -o ~/.var/app/com.valvesoftware.Steam/data/Steam/steamapps/common/Bullet\\ Force/cheat_bundle.hack",
+        "load": "frida --remote Gadget -l _agent.js",
+        "watch": "frida-compile agent/index.ts -o _agent.js -w"
+    },
+    "devDependencies": {
+        "@types/frida-gum": "^19.0.0",
+        "@types/node": "^18.19.130"
+    },
+    "dependencies": {
+        "frida": "^17.17.0",
+        "frida-il2cpp-bridge": "^0.13.1"
+    }
+}
